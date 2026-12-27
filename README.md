@@ -4,11 +4,11 @@ Experimental AUTO/MAX fan control for ASUS Ascent GX10.
 
 ## Install from Releases
 
-Download the [ARM64 package](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.1/gx10-breeze_0.0.1_arm64.deb) and [SHA256SUMS](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.1/SHA256SUMS). Run in the download directory.
+Download the [ARM64 package](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.2/gx10-breeze_0.0.2_arm64.deb) and [SHA256SUMS](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.2/SHA256SUMS). Run in the download directory.
 
 ```sh
 sha256sum --check SHA256SUMS &&
-sudo apt install "linux-headers-$(uname -r)" ./gx10-breeze_0.0.1_arm64.deb &&
+sudo apt install "linux-headers-$(uname -r)" ./gx10-breeze_0.0.2_arm64.deb &&
 sudo systemctl enable --now gx10-breeze &&
 systemctl is-active gx10-breeze
 ```
@@ -29,7 +29,7 @@ systemctl is-active gx10-breeze
 ```sh
 sudo apt install build-essential dkms "linux-headers-$(uname -r)" &&
 make deb &&
-sudo apt install ./dist/gx10-breeze_0.0.1_arm64.deb &&
+sudo apt install ./dist/gx10-breeze_0.0.2_arm64.deb &&
 sudo systemctl enable --now gx10-breeze
 ```
 

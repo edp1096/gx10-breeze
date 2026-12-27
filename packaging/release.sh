@@ -15,6 +15,11 @@ dpkg-deb -R "dist/$deb" "$root"
 src="$root/usr/src/gx10-breeze-$version"
 grep -Fxq "PACKAGE_VERSION=\"$version\"" "$src/dkms.conf"
 grep -Fxq "MODULE_VERSION(\"$version\");" "$src/gx10_breeze.c"
+# DKMS resolves its own build directory. PWD in MAKE can expand to /.
+if grep -Eq '^[[:space:]]*MAKE(\[.*\])?=' "$src/dkms.conf"; then
+    echo 'Use the DKMS default module build command' >&2
+    exit 1
+fi
 for hook in postinst prerm; do
     sh -n "$root/DEBIAN/$hook"
     grep -Fq "$version" "$root/DEBIAN/$hook"
