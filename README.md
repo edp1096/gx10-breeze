@@ -9,9 +9,22 @@ Experimental AUTO/MAX fan control for ASUS Ascent GX10.
 | BIOS | `GX10DGX.0108.2026.1201.0713` |
 | EC | `3.13.7.4` (`0x02000008`) |
 
-## Build and install
-
 Stop and disable other fan controllers first.
+
+## Install from a release
+
+Download the [ARM64 package](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.1/gx10-breeze_0.0.1_arm64.deb) and [SHA256SUMS](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.1/SHA256SUMS) into the same directory. The package includes `nvfanwatch` and the DKMS module source.
+
+Run these commands in the download directory.
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS &&
+sudo apt install "linux-headers-$(uname -r)" ./gx10-breeze_0.0.1_arm64.deb
+```
+
+Continue with [Usage](#usage).
+
+## Build and install
 
 ```sh
 sudo apt install build-essential dkms "linux-headers-$(uname -r)"
