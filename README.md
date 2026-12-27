@@ -66,7 +66,6 @@ sudo apt purge gx10-breeze
 | BIOS | `GX10DGX.0108.2026.1201.0713` |
 | EC | `3.13.7.4` (`0x02000008`) |
 
-[Hardware tests](TESTING.md) · [GPL-2.0-only](LICENSE)
 
 ## Sources
 
