@@ -23,13 +23,6 @@ systemctl is-active gx10-breeze
 | 2 (default) | 80°C | 75°C |
 | 3 | 75°C | 70°C |
 
-## Migrating from nvfanwatch
-
-Before installing GX10 Breeze, disable the old service.
-
-```sh
-sudo systemctl disable --now nvfanwatch
-```
 
 ## Build and install from source
 
