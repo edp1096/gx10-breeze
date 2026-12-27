@@ -1,0 +1,11 @@
+[Unit]
+Description=ASUS GX10 automatic fan boost
+After=systemd-modules-load.service
+Conflicts=nvfanwatch.service nvfancontrol.service spark-fan.service
+
+[Service]
+ExecStart=/usr/sbin/gx10-breeze watch 2
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
