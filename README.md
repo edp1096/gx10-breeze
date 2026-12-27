@@ -9,9 +9,17 @@ Experimental AUTO/MAX fan control for ASUS Ascent GX10.
 | BIOS | `GX10DGX.0108.2026.1201.0713` |
 | EC | `3.13.7.4` (`0x02000008`) |
 
-Stop and disable other fan controllers first.
+## Before installation
 
-## Install from a release
+Stop and disable other fan controllers. If migrating from `nvfanwatch`, run
+
+```sh
+sudo systemctl disable --now nvfanwatch
+```
+
+Choose one installation method below.
+
+## Install from Releases
 
 Download the [ARM64 package](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.1/gx10-breeze_0.0.1_arm64.deb) and [SHA256SUMS](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.1/SHA256SUMS) into the same directory. The package includes `nvfanwatch` and the DKMS module source.
 
@@ -34,13 +42,15 @@ sudo apt install ./dist/gx10-breeze_0.0.1_arm64.deb
 
 ## Usage
 
+Start profile 2 now and on every boot.
+
 ```sh
+sudo systemctl enable --now gx10-breeze
+systemctl status gx10-breeze
 gx10-breeze status
-sudo gx10-breeze watch 2   # Automatic control
-sudo gx10-breeze max       # Maximum cooling
 ```
 
-Run one controller at a time. Press Ctrl+C to restore firmware control.
+### Profiles
 
 | Profile | MAX at or above | AUTO below |
 |---|---:|---:|
@@ -48,11 +58,21 @@ Run one controller at a time. Press Ctrl+C to restore firmware control.
 | 2 (default) | 80°C | 75°C |
 | 3 | 75°C | 70°C |
 
-## Run at boot
+## Manual control (optional)
+
+Stop the service before running a foreground command.
 
 ```sh
-sudo systemctl enable --now gx10-breeze
-systemctl status gx10-breeze
+sudo systemctl stop gx10-breeze
+```
+
+- Automatic control with profile 1, 2 or 3 — `sudo gx10-breeze watch 2`
+- Maximum cooling — `sudo gx10-breeze max`
+
+Press Ctrl+C to release control, then restart the service.
+
+```sh
+sudo systemctl start gx10-breeze
 ```
 
 ## Uninstall
