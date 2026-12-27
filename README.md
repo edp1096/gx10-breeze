@@ -18,7 +18,7 @@ Download the [ARM64 package](https://github.com/edp1096/gx10-breeze/releases/dow
 Run these commands in the download directory.
 
 ```sh
-sha256sum --check --ignore-missing SHA256SUMS &&
+sha256sum --check SHA256SUMS &&
 sudo apt install "linux-headers-$(uname -r)" ./gx10-breeze_0.0.1_arm64.deb
 ```
 

@@ -22,5 +22,5 @@ done
 cmp dist/nvfanwatch "$root/usr/lib/gx10-breeze/nvfanwatch"
 LC_ALL=C readelf -h dist/nvfanwatch | grep 'Machine:.*AArch64'
 cd dist
-sha256sum "$deb" nvfanwatch > SHA256SUMS
+sha256sum "$deb" > SHA256SUMS
 sha256sum --check SHA256SUMS
