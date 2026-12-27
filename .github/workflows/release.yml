@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build and verify ARM64 assets
+        run: bash packaging/release.sh "$GITHUB_REF_NAME"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "GX10 Breeze $GITHUB_REF_NAME" \
+            --notes 'Install the arm64 .deb with matching kernel headers. The separate nvfanwatch binary requires the GX10 Breeze kernel module.' \
+            "dist/gx10-breeze_${GITHUB_REF_NAME#v}_arm64.deb" \
+            dist/nvfanwatch dist/SHA256SUMS

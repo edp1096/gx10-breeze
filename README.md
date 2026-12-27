@@ -16,7 +16,7 @@ Stop and disable other fan controllers first.
 ```sh
 sudo apt install build-essential dkms "linux-headers-$(uname -r)"
 make deb
-sudo apt install ./dist/gx10-breeze_0.1.0_arm64.deb
+sudo apt install ./dist/gx10-breeze_0.0.1_arm64.deb
 ```
 
 ## Usage
@@ -58,5 +58,5 @@ sudo apt purge gx10-breeze
   EC 0x10 transport, checks, telemetry and lease handling. Its upstream
   driver lineage is acknowledged in the source. GX10 changes include board
   checks, frame filtering, bounded tests and watcher renewals.
-* [dgx-spark-fan-override](https://github.com/edp1096/dgx-spark-fan-override).
+* [dgx-spark-fan-override](https://github.com/Z841973620/dgx-spark-fan-override).
   ACPI reader, threshold policy, profile tests and watcher build rules.
