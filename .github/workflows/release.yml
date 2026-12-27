@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$RELEASE_TAG" --verify-tag \
-            --title "GX10 Breeze $RELEASE_TAG" \
+            --title "$RELEASE_TAG" \
             --notes 'Install the arm64 .deb with matching kernel headers. The separate nvfanwatch binary requires the GX10 Breeze kernel module.' \
             "dist/gx10-breeze_${RELEASE_TAG#v}_arm64.deb" \
             dist/nvfanwatch dist/SHA256SUMS
