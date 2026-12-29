@@ -1,31 +1,49 @@
-# Hardware tests
+# ASUS GX10 fan control tests
 
-Run these individually on an idle machine without other fan controllers.
-The probe reads EC data. The two MAX tests write the temperature policy.
-They can fail or leave the controller in an unexpected state. Monitor both
-fans and temperatures. Stop testing on errors and confirm automatic control.
+## Prerequisites
 
-    sudo tools/check.sh
-    sudo tools/pulse.sh --max
-    sudo tools/pulse.sh --rpm
+- Kernel `7.0.0-1027-nvidia` and EC firmware ID `0x02000008` required by `tools/check.sh`.
+- Matching kernel headers, build tools and Python 3. Run `make` from the repository root.
+- Idle system with all fan controllers stopped, including `gx10-breeze.service`.
 
-The MAX test requests a 101 C policy for 10 seconds. The RPM test uses 30
-seconds and reports the range over the final five seconds of full duty.
+## Procedure
 
-## GX10 hardware result (2026-12-27)
+Run each test separately. Monitor both fans and ACPI temperatures. On error, stop testing and verify that firmware control (AUTO) has resumed.
 
-On the target host the 30-second test reached 100% reported duty on both
-fans at 7 seconds. Duty remained at 100% through the final active sample.
-The 23 skipped refreshes did not interrupt this run.
+| Command | EC operation | Duration |
+|---|---|---:|
+| `sudo tools/check.sh` | Read EC data and fan RPM | One snapshot |
+| `sudo tools/pulse.sh --max` | Request MAX via a 101 °C temperature policy | 10 s |
+| `sudo tools/pulse.sh --rpm` | Request MAX and measure full-duty RPM during the final 5 s | 30 s |
 
-| Tachometer | Before | Peak | Final five active seconds |
+## Acceptance criteria
+
+Both MAX tests require a successful exit and `PASS` for all four `RESULT` fields.
+
+| Field | Required observation |
+|---|---|
+| `both_full` | Both fans at 100% duty and above baseline RPM for at least 3 consecutive samples |
+| `release` | Override cleared and native control restored |
+| `sensor_frame` | After release, EC `0x10` temperature below 90 °C and within 5 °C of the highest ACPI reading |
+| `duty_reduced` | Duty below the observed peak on both fans after release |
+
+## 30-second RPM test — 2026-12-27
+
+| Fan | Baseline RPM | Peak RPM | RPM during final 5 s |
 |---|---:|---:|---:|
-| Fan 1 (RPM) | 2450 | 4694 | 4658–4665 |
-| Fan 2 (RPM) | 2393 | 4608 | 4576 |
+| 1 | 2450 | 4694 | 4658–4665 |
+| 2 | 2393 | 4608 | 4576 |
 
-Release succeeded on the first attempt. Duty started declining by second 33.
-At second 37, the 0x10 frame encoded 47.0 °C against an ACPI peak of 46.8 °C.
-The test checks the start of deceleration. Full spin-down takes longer.
-These readings describe this unit and firmware. No earlier firmware baseline
-was measured. Sustained watcher operation and package installation remain
-untested.
+| Measurement | Result |
+|---|---|
+| 100% duty on both fans | From 7 s through the last active sample |
+| Skipped refreshes | 23 |
+| AUTO restoration | First attempt |
+| Duty reduction | By 33 s |
+| Temperature at 37 s | EC `0x10` 47.0 °C, highest ACPI reading 46.8 °C |
+
+### Test scope
+
+- One GX10 unit and one firmware version
+- Initial deceleration only
+- Outside this run’s scope — full spin-down, firmware comparisons, sustained watcher operation and package installation
