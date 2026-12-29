@@ -45,6 +45,18 @@ int main(void){
  assert(tb_input_check(&d)==0);
  d.previous[4]=0x9d;
  assert(tb_input_check(&d)==-ESTALE);
+ /* Replay the observed GX10 frame during MAX, then a normal refresh. */
+ watch=true;
+ memcpy(d.previous,(u8[]){0x13,0,0,0,0xe0,0x22,0x02,0},8);
+ assert(tb_input_check(&d)==-EAGAIN && d.waiting_input);
+ d.waiting_input=false;
+ for (int i=0;i<8;i++) {
+    d.previous[i]^=0x80;
+    assert(tb_input_check(&d)==-ESTALE && !d.waiting_input);
+    d.previous[i]^=0x80;
+ }
+ memcpy(d.previous,(u8[]){0x10,0,0,0,0x9c,0x0e,0,0},8);
+ assert(tb_input_check(&d)==0 && !d.waiting_input);
 }
 C
 } | cc -Wall -Werror -x c - -o "$dev/test"

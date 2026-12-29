@@ -266,7 +266,9 @@ static int tb_input_check(struct tb_data *d)
 	if (ret)
 		return ret;
 	cmd = get_unaligned_le32(d->previous);
+	/* Defer only the exact 0x13 frame also observed under stock control. */
 	if (cmd == 0x11 || cmd == 0x12 ||
+	    (cmd == 0x13 && get_unaligned_le32(d->previous + 4) == 140000U) ||
 	    !memcmp(d->previous, cap_prefix, sizeof(cap_prefix))) {
 		d->waiting_input = true;
 		return -EAGAIN;
@@ -795,5 +797,5 @@ module_exit(tb_exit);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("DGX Spark Fan Control Suite contributors / SparkBreeze");
 MODULE_DESCRIPTION("ASUS GX10 EC 3.13.7.4 non-binding leased fan-policy controller");
-MODULE_VERSION("0.0.2");
+MODULE_VERSION("0.0.3");
 

@@ -2,13 +2,13 @@
 
 Experimental AUTO/MAX fan control for ASUS Ascent GX10.
 
-## Install from Releases
+## Install or upgrade from Releases
 
-Download the [ARM64 package](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.2/gx10-breeze_0.0.2_arm64.deb) and [SHA256SUMS](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.2/SHA256SUMS). Run in the download directory.
+For a new installation or an upgrade, download the [ARM64 package](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.3/gx10-breeze_0.0.3_arm64.deb) and [SHA256SUMS](https://github.com/edp1096/gx10-breeze/releases/download/v0.0.3/SHA256SUMS). Run all four commands in the download directory. There is no need to uninstall the previous version.
 
 ```sh
 sha256sum --check SHA256SUMS &&
-sudo apt install "linux-headers-$(uname -r)" ./gx10-breeze_0.0.2_arm64.deb &&
+sudo apt install "linux-headers-$(uname -r)" ./gx10-breeze_0.0.3_arm64.deb &&
 sudo systemctl enable --now gx10-breeze &&
 systemctl is-active gx10-breeze
 ```
@@ -29,7 +29,7 @@ systemctl is-active gx10-breeze
 ```sh
 sudo apt install build-essential dkms "linux-headers-$(uname -r)" &&
 make deb &&
-sudo apt install ./dist/gx10-breeze_0.0.2_arm64.deb &&
+sudo apt install ./dist/gx10-breeze_0.0.3_arm64.deb &&
 sudo systemctl enable --now gx10-breeze
 ```
 
@@ -55,7 +55,7 @@ sudo apt purge gx10-breeze
 
 | Platform | Tested version |
 |---|---|
-| Ubuntu arm64 | `7.0.0-1027-nvidia` |
+| Ubuntu arm64 | `7.0.0-1027-nvidia`, `7.0.0-1028-nvidia` |
 | BIOS | `GX10DGX.0108.2026.1201.0713` |
 | EC | `3.13.7.4` (`0x02000008`) |
 
